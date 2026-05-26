@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài đọc song ngữ</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-color: #ffd6ba;
+  padding: 15px;
+  color: #7a4e3e;
+}
+
+.header-left {
+  position: absolute;
+  left: 15px;
+}
+
+.header-left a {
+  text-decoration: none;
+  color: #7a4e3e;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-left a:hover {
+  color: #ff6b6b;
+}
+
+.header-center {
+  font-size: 26px;
+  text-align: center;
+}
+
+body {
+  font-family: Arial;
+  background-color: #fff8f0;
+  margin: 0;
+  text-align: center;
+}
+
+/* HEADER */
+header {
+  background-color: #ffd6ba;
+  padding: 15px;
+  color: #7a4e3e;
+}
+
+.header-center {
+  font-size: 28px;
+}
+
+/* BUTTON */
+.controls {
+  margin: 20px;
+}
+
+button {
+  padding: 10px 16px;
+  margin: 5px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #a0e7e5;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #ffb3ba;
+}
+
+/* CONTENT */
+.container {
+  width: 80%;
+  margin: auto;
+  text-align: left;
+  font-size: 22px;
+}
+
+.pair {
+  margin-bottom: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.pair.active {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transform: scale(1.02);
+}
+
+/* EN */
+.en {
+  background: #d8f3dc;
+  padding: 12px;
+}
+
+/* VI */
+.vi {
+  background: #e3fdfd;
+  padding: 12px;
+  font-style: italic;
+  display: none;
+}
+
+/* footer */
+footer {
+  margin-top: 30px;
+  padding: 20px;
+  background: #fff0e1;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-left">
+    <a href="https://ketng91.github.io/khoathpt_Luyendocsongngu/#">
+      <i class="fa-solid fa-house"></i> Home
+    </a>
+  </div>
+
+  <div class="header-center">
+    LUYỆN ĐỌC DỊCH - Global media
+  </div>
+</header>
+
+<div class="controls">
+  <button onclick="autoPlay()">▶ Auto đọc</button>
+  <button onclick="stopAuto()">⏹ Dừng</button>
+
+<button onclick="toggleAllVI()" id="toggleBtn">Hiện bản dịch</button>
+</div>
+
+<div class="container">
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    In the era of globalization, mass media has emerged as both a conduit of cultural exchange and a catalyst of cultural homogenization.
+  </div>
+  <div class="vi">
+    Trong thời đại toàn cầu hóa, truyền thông đại chúng vừa trở thành cầu nối giao lưu văn hóa vừa là tác nhân thúc đẩy sự đồng nhất hóa văn hóa.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Through film, television, and music, dominant cultures circulate their narratives across borders, shaping consumer tastes and social norms worldwide.
+  </div>
+  <div class="vi">
+    Thông qua phim ảnh, truyền hình và âm nhạc, các nền văn hóa thống trị lan truyền những câu chuyện của mình vượt qua biên giới, định hình thị hiếu tiêu dùng và chuẩn mực xã hội trên toàn thế giới.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Yet the same process jeopardizes local traditions, which struggle to remain visible.
+  </div>
+  <div class="vi">
+    Tuy nhiên, chính quá trình đó lại đe dọa các truyền thống địa phương, vốn đang chật vật để duy trì sự hiện diện của mình.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    The ubiquity of Western pop culture, obliterating many regions once saturated with indigenous practices, illustrates the asymmetry of influence.
+  </div>
+  <div class="vi">
+    Sự phổ biến rộng khắp của văn hóa đại chúng phương Tây, làm lu mờ nhiều khu vực từng đậm đặc bản sắc bản địa, cho thấy sự bất cân xứng về tầm ảnh hưởng.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Scholars debate whether globalization enriches cultural hybridity or erodes distinctiveness.
+  </div>
+  <div class="vi">
+    Các học giả tranh luận liệu toàn cầu hóa làm phong phú sự giao thoa văn hóa hay làm xói mòn bản sắc riêng biệt.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    On one hand, exposure to foreign traditions can foster cosmopolitanism; on the other, unchecked dissemination often mirrors cultural imperialism.
+  </div>
+  <div class="vi">
+    Một mặt, việc tiếp xúc với các truyền thống nước ngoài có thể thúc đẩy tư duy toàn cầu; mặt khác, sự lan truyền không kiểm soát thường phản ánh chủ nghĩa đế quốc văn hóa.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Media theorist John Tomlinson has argued that global flows of content tend to privilege dominant powers, marginalizing local voices.
+  </div>
+  <div class="vi">
+    Nhà lý thuyết truyền thông John Tomlinson cho rằng dòng chảy nội dung toàn cầu thường ưu ái các cường quốc thống trị, đồng thời gạt ra bên lề những tiếng nói địa phương.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    This tension becomes especially evident in emerging economies, where imported media frequently eclipses domestic production.
+  </div>
+  <div class="vi">
+    Sự căng thẳng này đặc biệt rõ rệt ở các nền kinh tế mới nổi, nơi truyền thông nhập khẩu thường lấn át sản phẩm trong nước.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Importantly, the media does not simply transmit culture passively; it reframes it.
+  </div>
+  <div class="vi">
+    Quan trọng hơn, truyền thông không chỉ thụ động truyền tải văn hóa mà còn tái định hình nó.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Content is adapted, or resisted, producing hybrid identities.
+  </div>
+  <div class="vi">
+    Nội dung có thể được điều chỉnh hoặc phản kháng, từ đó hình thành những bản sắc lai ghép.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    “To consume global media is never to abandon one’s identity entirely; rather, it is to negotiate between worlds”, notes cultural critic Ines Tasya Jadidah.
+  </div>
+  <div class="vi">
+    Nhà phê bình văn hóa Ines Tasya Jadidah nhận định: “Tiếp nhận truyền thông toàn cầu không có nghĩa là từ bỏ hoàn toàn bản sắc của mình; đúng hơn, đó là sự thương lượng giữa nhiều thế giới.”
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Nonetheless, corporations seeking profit standardize cultural products to reach wider audiences, thereby reducing diversity.
+  </div>
+  <div class="vi">
+    Tuy vậy, các tập đoàn theo đuổi lợi nhuận thường tiêu chuẩn hóa sản phẩm văn hóa để tiếp cận đông đảo khán giả hơn, từ đó làm suy giảm tính đa dạng.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Strategies to safeguard pluralism include promoting local content, supporting minority creators, and investing in media literacy.
+  </div>
+  <div class="vi">
+    Các chiến lược nhằm bảo vệ tính đa nguyên bao gồm thúc đẩy nội dung địa phương, hỗ trợ các nhà sáng tạo thiểu số và đầu tư vào giáo dục truyền thông.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Nations such as France and Canada impose quotas requiring broadcasters to feature domestic productions.
+  </div>
+  <div class="vi">
+    Những quốc gia như Pháp và Canada áp dụng hạn ngạch yêu cầu các đài phát sóng phải ưu tiên sản phẩm trong nước.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Meanwhile, grassroots initiatives empower marginalized communities to produce their own narratives, counteracting dominant scripts.
+  </div>
+  <div class="vi">
+    Trong khi đó, các sáng kiến từ cộng đồng trao quyền cho những nhóm yếu thế tự kể câu chuyện của mình, chống lại các khuôn mẫu thống trị.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Still, critics warn that without structural reforms in global media markets, such efforts may remain insufficient.
+  </div>
+  <div class="vi">
+    Tuy nhiên, các nhà phê bình cảnh báo rằng nếu không có cải cách mang tính cấu trúc trong thị trường truyền thông toàn cầu, những nỗ lực này có thể vẫn chưa đủ.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Without comprehensive regulation, market forces will likely continue to privilege dominant media powers at the expense of diversity.
+  </div>
+  <div class="vi">
+    Nếu thiếu các quy định toàn diện, các lực lượng thị trường có thể sẽ tiếp tục ưu ái những thế lực truyền thông thống trị, gây tổn hại đến sự đa dạng văn hóa.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    The challenge, therefore, is not merely technical but ethical: how to balance cultural exchange with cultural survival.
+  </div>
+  <div class="vi">
+    Vì vậy, thách thức đặt ra không chỉ mang tính kỹ thuật mà còn là vấn đề đạo đức: làm thế nào để cân bằng giữa giao lưu văn hóa và sự tồn tại của văn hóa.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    Policymakers must craft environments where diversity thrives, while corporations must embrace responsibility beyond profit.
+  </div>
+  <div class="vi">
+    Các nhà hoạch định chính sách cần xây dựng môi trường nơi sự đa dạng có thể phát triển, trong khi doanh nghiệp phải chấp nhận trách nhiệm vượt lên trên lợi nhuận.
+  </div>
+</div>
+
+<div class="pair" onclick="toggleVI(this)">
+  <div class="en">
+    In this light, global media can function as both a bridge and a barrier.
+  </div>
+  <div class="vi">
+    Xét theo góc độ này, truyền thông toàn cầu có thể vừa đóng vai trò cầu nối vừa trở thành rào cản.
+  </div>
+</div>
+
+</div>
+<footer>© Lớp Anh thầy Kết</footer>
+
+<script>
+let showAll = false;
+
+function toggleAllVI() {
+  const viList = document.querySelectorAll('.vi');
+  const btn = document.getElementById('toggleBtn');
+
+  showAll = !showAll;
+
+  viList.forEach(v => {
+    v.style.display = showAll ? 'block' : 'none';
+  });
+
+  btn.innerText = showAll ? 'Ẩn bản dịch' : 'Hiện bản dịch';
+}
+
+/* ===== TOGGLE DỊCH TỪNG CÂU ===== */
+function toggleVI(el) {
+  const vi = el.querySelector('.vi');
+  vi.style.display = (vi.style.display === 'block') ? 'none' : 'block';
+}
+
+/* ===== SPEECH ===== */
+function speak(text) {
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = 0.9;
+  speechSynthesis.speak(utter);
+}
+
+/* DOUBLE CLICK ĐỂ NGHE */
+document.querySelectorAll('.pair').forEach(pair => {
+  pair.addEventListener('dblclick', () => {
+    const text = pair.querySelector('.en').innerText;
+    speechSynthesis.cancel();
+    speak(text);
+  });
+});
+
+/* ===== AUTO ĐỌC ===== */
+let index = 0;
+let interval;
+
+function autoPlay() {
+  const pairs = document.querySelectorAll('.pair');
+  index = 0;
+
+  speechSynthesis.cancel();
+
+  interval = setInterval(() => {
+    if (index >= pairs.length) {
+      clearInterval(interval);
+      return;
+    }
+
+    const text = pairs[index].querySelector('.en').innerText;
+    speak(text);
+
+    index++;
+  }, 3500);
+}
+
+function stopAuto() {
+  clearInterval(interval);
+  speechSynthesis.cancel();
+}
+</script>
+
+</body>
+</html>
